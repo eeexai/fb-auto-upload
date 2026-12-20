@@ -42,6 +42,14 @@ body{background:radial-gradient(ellipse at 78% -18%,#17313a 0,transparent 36%),#
 @media(max-width:600px){.sidebar{height:70px;background:#0d1721f5;backdrop-filter:blur(18px);box-shadow:0 -8px 35px #0004}.nav button{border-radius:10px;padding:8px 9px}.nav button.active{box-shadow:inset 0 2px #70e3bd;background:#17332f}.nav button.active:after{display:none}.nav button:hover{transform:translateY(-2px)}.main{margin:0;width:100%;padding-top:23px}.topbar{margin-bottom:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+/* Bulk Add */
+.bulk-paste{min-height:300px!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55}
+.err-text{color:#ff9aa9;font-weight:700}
+.ok-text{color:#8ce8c1;font-weight:700}
+tr.row-error td{background:#fb71850d}
+.bulk-progress{height:10px;border-radius:99px;background:#263648;overflow:hidden;margin:12px 0 6px;display:none}
+.bulk-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ee7b7,#38bdf8);border-radius:99px;transition:width .3s ease}
+.bulk-summary{font-size:12px;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -59,7 +67,7 @@ body{background:radial-gradient(ellipse at 78% -18%,#17313a 0,transparent 36%),#
  <button class="active" data-screen="home" onclick="showScreen('home')"><span class="ico">⌂</span><span>Dashboard</span></button>
  <button data-screen="pages" onclick="showScreen('pages')"><span class="ico">▣</span><span>Pages</span></button>
  <button data-screen="add" onclick="showScreen('add')"><span class="ico">＋</span><span>Add video</span></button>
- <button data-screen="bulk" onclick="showScreen('bulk')"><span class="ico">⇧</span><span>Bulk upload</span></button>
+ <button data-screen="bulk" onclick="showScreen('bulk')"><span class="ico">⇧</span><span>Bulk Add</span></button>
  <button data-screen="queue" onclick="showScreen('queue')"><span class="ico">◷</span><span>Queue</span></button>
  <button data-screen="history" onclick="showScreen('history')"><span class="ico">◴</span><span>History</span></button>
  <div class="nav-label">PREFERENCES</div>
@@ -113,13 +121,38 @@ body{background:radial-gradient(ellipse at 78% -18%,#17313a 0,transparent 36%),#
 </section>
 
 <section id="bulk" class="screen">
- <div class="section-head"><div><h2>Bulk upload</h2><div class="sub">Import a CSV/Excel schedule with a ZIP of videos.</div></div><span class="status publishing">Coming soon</span></div>
- <div class="card"><div class="warning" style="margin-top:0">Bulk CSV/ZIP upload is <b>not active yet</b>. This screen is a preview of the planned feature. For now, add videos one by one from Add video.</div>
+ <div class="section-head"><div><h2>Bulk Add</h2><div class="sub">Paste one data block, drop all the videos, press one button. Captions and times are set automatically.</div></div><span class="status published">Zero effort</span></div>
  <div class="grid two">
-  <div class="field"><label>1. CSV / Excel schedule file</label><div class="drop" style="opacity:.55;cursor:not-allowed"><div class="upload-ico">▤</div><strong>Choose schedule file</strong><small>.CSV, .XLSX</small></div></div>
-  <div class="field"><label>2. ZIP of videos</label><div class="drop" style="opacity:.55;cursor:not-allowed"><div class="upload-ico">▣</div><strong>Choose ZIP archive</strong><small>.ZIP · filenames must match the CSV</small></div></div>
+  <div class="card">
+   <div class="field"><label>1 · Facebook Page</label><select id="bulkPage"></select></div>
+   <div class="field"><label>2 · Paste the data block here</label>
+   <textarea id="bulkPaste" class="bulk-paste" spellcheck="false" placeholder="FILE: 07_One_King_One_Army_Four_Countries.mp4
+TIME: 2026-12-21 06:00
+Your full caption here, as many lines as you like.
+---
+FILE: 08_The_Island_Where_You_Can_See_Tomorrow.mp4
+TIME: 2026-12-21 13:00
+Next caption here.
+---" oninput="renderBulk()"></textarea>
+   <div class="hint">One block per video: <b>FILE:</b> name, <b>TIME:</b> Pakistan time, then the caption, then <b>---</b> between videos.</div></div>
+  </div>
+  <div class="card">
+   <div class="field"><label>3 · Drop all video files here</label>
+   <div class="drop" id="bulkDrop" onclick="document.getElementById('bulkFiles').click()"><div class="upload-ico">⇧</div><strong id="bulkDropText">Drag &amp; drop all videos here</strong><small>or click to select many files at once · MP4 · max 50 MB each</small>
+   <input id="bulkFiles" type="file" accept="video/mp4" multiple hidden onchange="bulkFilesChosen(this)"></div>
+   <div class="hint">Files are matched to blocks by file name automatically. Nothing to rename or sort.</div></div>
+   <div id="bulkFileSummary" class="bulk-summary">No files selected yet.</div>
+   <div class="setting-row"><div><strong>Test mode</strong><small>Creates Facebook DRAFTS. They will not go public.</small></div><label class="switch"><input type="checkbox" id="bulkTestMode"><span class="slider"></span></label></div>
+   <div class="bulk-progress" id="bulkProgress"><span id="bulkProgressBar"></span></div>
+   <div id="bulkMsg"></div>
+   <button class="btn" id="bulkAddBtn" style="width:100%;margin-top:12px" onclick="bulkAddAll()">Add All to Queue →</button>
+   <button class="btn ghost" style="width:100%;margin-top:8px" onclick="bulkClearFiles()">Clear selected files</button>
+  </div>
  </div>
- <button class="btn" disabled style="opacity:.5;cursor:not-allowed">Preview import →</button></div>
+ <div class="card table-wrap" style="margin-top:16px">
+  <div class="section-head" style="margin-bottom:8px"><div><h2 style="font-size:16px">Preview</h2><div class="sub" id="bulkPreviewSub">Paste the block and drop the files — the match appears here.</div></div></div>
+  <table class="table"><thead><tr><th>File</th><th>Publish time (PKT)</th><th>Caption</th><th>Status</th></tr></thead><tbody id="bulkBody"></tbody></table>
+ </div>
 </section>
 
 <section id="queue" class="screen">
@@ -151,7 +184,7 @@ let PW=sessionStorage.getItem('pw')||'', PAGES=[], QUEUE=[];
 const H=()=>({'x-admin-password':PW});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const titles={home:['OVERVIEW','Dashboard'],pages:['ACCOUNTS','Pages'],add:['CREATE','Add video'],bulk:['IMPORT','Bulk upload'],queue:['PUBLISHING','Queue'],history:['ARCHIVE','History'],settings:['PREFERENCES','Settings']};
+const titles={home:['OVERVIEW','Dashboard'],pages:['ACCOUNTS','Pages'],add:['CREATE','Add video'],bulk:['IMPORT','Bulk Add'],queue:['PUBLISHING','Queue'],history:['ARCHIVE','History'],settings:['PREFERENCES','Settings']};
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));$('crumb').textContent=titles[id][0];$('pageTitle').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'})}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),3200)}
 async function api(path,opts){const r=await fetch(API+path,{...opts,headers:{...H(),...(opts&&opts.headers||{})}});let d=null;try{d=await r.json()}catch(e){}return{status:r.status,data:d}}
@@ -186,6 +219,11 @@ function renderHome(){
 setInterval(()=>{const c=$('countdown');if(!c)return;if(!window._nextAt){c.textContent='--:--:--';return}let s=Math.max(0,Math.floor((window._nextAt-Date.now())/1000));const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');c.textContent=h+':'+m+':'+x},1000);
 function renderPages(){
  $('addPage').innerHTML=PAGES.filter(p=>p.enabled).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')||'<option value="">No active Page — connect a Page first</option>';
+ const bp=$('bulkPage'),prev=bp.value,enabled=PAGES.filter(p=>p.enabled);
+ bp.innerHTML=enabled.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')||'<option value="">No active Page — connect a Page first</option>';
+ const norm=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const cady=enabled.find(p=>norm(p.name).includes('cady'));
+ bp.value=(prev&&enabled.some(p=>String(p.id)===prev))?prev:(cady?cady.id:(enabled[0]?enabled[0].id:''));
  $('pagesList').innerHTML=PAGES.length?'<div class="grid page-grid">'+PAGES.map(p=>'<div class="card page-card"><div class="page-pic">'+esc(p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</div><div class="page-meta"><strong>'+esc(p.name)+'</strong><small>'+(p.enabled?'Active — publishing on':'Paused — publishing off')+'</small></div><label class="switch"><input type="checkbox" '+(p.enabled?'checked':'')+' onchange="togglePage(\''+p.id+'\',this)"><span class="slider"></span></label></div>').join('')+'</div>'
  :'<div class="card"><h2 style="font-size:16px;margin:0 0 6px">No Pages connected yet</h2><div class="sub">Use Connect Facebook Pages and allow access. Your Pages will appear here.</div></div>';
 }
@@ -237,6 +275,120 @@ function renderHistory(){
  const rows=QUEUE.filter(i=>i.status==='published');
  $('historyBody').innerHTML=rows.map(i=>'<tr><td><div class="video-cell"><div class="mini-thumb">▶</div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status published">Published</span></td></tr>').join('');
  $('noHistory').classList.toggle('hidden',rows.length!==0);
+}
+/* ---------- Bulk Add: paste block + drop files, auto-match ---------- */
+let bulkFileList=[];
+const bulkBase=n=>String(n||'').split(/[\\/]/).pop().trim();
+const bulkKey=n=>bulkBase(n).toLowerCase().replace(/\.[^.]+$/,'').replace(/[^a-z0-9]/g,'');
+function parseBulk(text){
+ const chunks=String(text||'').split(/^\s*-{3,}\s*$/m).map(c=>c.trim()).filter(Boolean);
+ return chunks.map(chunk=>{
+  const lines=chunk.split(/\r?\n/);let file='',timeRaw='';const capLines=[];
+  for(const line of lines){
+   const fm=line.match(/^\s*FILE\s*:\s*(.+?)\s*$/i), tm=line.match(/^\s*TIME\s*:\s*(.+?)\s*$/i);
+   if(fm&&!file)file=bulkBase(fm[1]);
+   else if(tm&&!timeRaw)timeRaw=tm[1].trim();
+   else capLines.push(line);
+  }
+  while(capLines.length&&!capLines[0].trim())capLines.shift();
+  while(capLines.length&&!capLines[capLines.length-1].trim())capLines.pop();
+  const caption=capLines.join('\n').trim();
+  const errors=[];let iso='';
+  if(!file)errors.push('Missing FILE: line');
+  const m=timeRaw.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+  if(!timeRaw)errors.push('Missing TIME: line');
+  else if(!m)errors.push('TIME format must be YYYY-MM-DD HH:MM');
+  else{
+   const pad=v=>String(v).padStart(2,'0');
+   iso=new Date(m[1]+'-'+m[2]+'-'+m[3]+'T'+pad(m[4])+':'+m[5]+':00+05:00').toISOString();
+   if(isNaN(Date.parse(iso)))errors.push('TIME is not a valid date');
+   else if(Date.parse(iso)<=Date.now())errors.push('Publish time has already passed');
+  }
+  if(!caption)errors.push('Caption is empty');
+  return{file,timeRaw,iso,caption,errors};
+ });
+}
+function bulkRows(){
+ const blocks=parseBulk($('bulkPaste').value);
+ const seenBlock={},seenFile={};
+ blocks.forEach(b=>{const k=b.file.toLowerCase();if(k){if(seenBlock[k])b.errors.push('Duplicate FILE block');seenBlock[k]=1}});
+ bulkFileList.forEach(f=>{const k=f.name.toLowerCase();if(seenFile[k])f._dup=true;else f._dup=false;seenFile[k]=1});
+ const used=new Set();
+ const rows=blocks.map(b=>{
+  const errors=[...b.errors];let file=null;
+  if(b.file){
+   file=bulkFileList.find(f=>!used.has(f)&&f.name.toLowerCase()===b.file.toLowerCase())
+     ||bulkFileList.find(f=>!used.has(f)&&bulkKey(f.name)===bulkKey(b.file));
+   if(file)used.add(file);else errors.push('Video file not selected yet');
+  }
+  if(file&&file.size>50*1024*1024)errors.push('File is over 50 MB ('+(file.size/1048576).toFixed(1)+' MB)');
+  return{block:b,file,errors,ready:errors.length===0&&!!file};
+ });
+ bulkFileList.filter(f=>!used.has(f)).forEach(f=>{
+  rows.push({block:null,file:f,errors:[f._dup?'Duplicate file selected':'No matching block in the pasted data'],ready:false});
+ });
+ return rows;
+}
+function renderBulk(){
+ const rows=bulkRows();window._bulkRows=rows;
+ const ready=rows.filter(r=>r.ready).length;
+ $('bulkFileSummary').textContent=bulkFileList.length
+  ?bulkFileList.length+' file(s) selected · '+(bulkFileList.reduce((a,f)=>a+f.size,0)/1048576).toFixed(1)+' MB total'
+  :'No files selected yet.';
+ $('bulkPreviewSub').textContent=rows.length
+  ?ready+' of '+rows.length+' ready to add. Fix anything shown in red.'
+  :'Paste the block and drop the files — the match appears here.';
+ $('bulkBody').innerHTML=rows.length?rows.map((r,i)=>{
+  const name=r.block&&r.block.file?r.block.file:(r.file?r.file.name:'—');
+  const time=r.block&&r.block.iso?fmtPKT(r.block.iso)+' PKT':(r.block&&r.block.timeRaw?esc(r.block.timeRaw):'—');
+  const cap=r.block?esc((r.block.caption||'').split('\n')[0].slice(0,70)||'—'):'—';
+  const status=r.ready?'<span class="ok-text">✓ Matched — ready</span>':'<span class="err-text">'+esc(r.errors.join(' · '))+'</span>';
+  return '<tr class="'+(r.ready?'':'row-error')+'"><td><b>'+esc(name)+'</b>'+(r.file?'<div class="muted">'+(r.file.size/1048576).toFixed(1)+' MB</div>':'')+'</td><td>'+time+'</td><td>'+cap+'</td><td id="bulkStatus'+i+'">'+status+'</td></tr>';
+ }).join(''):'<tr><td colspan="4" class="muted" style="padding:20px">Nothing yet. Paste the data block and drop the video files.</td></tr>';
+ $('bulkAddBtn').textContent=ready?('Add All to Queue ('+ready+') →'):'Add All to Queue →';
+}
+function bulkFilesChosen(input){
+ for(const f of input.files){
+  if(!bulkFileList.some(x=>x.name===f.name&&x.size===f.size))bulkFileList.push(f);
+ }
+ input.value='';renderBulk();
+}
+function bulkClearFiles(){bulkFileList=[];$('bulkMsg').innerHTML='';renderBulk()}
+const bd=$('bulkDrop');
+bd.addEventListener('dragover',e=>{e.preventDefault();bd.style.borderColor='#6ee7b7'});
+bd.addEventListener('dragleave',()=>bd.style.borderColor='');
+bd.addEventListener('drop',e=>{e.preventDefault();bd.style.borderColor='';
+ for(const f of e.dataTransfer.files){
+  if(!bulkFileList.some(x=>x.name===f.name&&x.size===f.size))bulkFileList.push(f);
+ }
+ renderBulk()});
+async function bulkAddAll(){
+ const pageId=$('bulkPage').value,msg=$('bulkMsg');
+ if(!pageId){msg.innerHTML='<div class="warning">Connect and enable a Facebook Page first.</div>';return}
+ renderBulk();
+ const rows=window._bulkRows||[],readyIdx=rows.map((r,i)=>r.ready?i:-1).filter(i=>i>=0);
+ if(!readyIdx.length){msg.innerHTML='<div class="warning">Nothing is ready yet. Paste the block, drop the files, and fix anything shown in red.</div>';return}
+ const btn=$('bulkAddBtn');btn.disabled=true;
+ $('bulkProgress').style.display='block';
+ let done=0,failed=0;
+ for(const i of readyIdx){
+  const r=rows[i],cell=$('bulkStatus'+i);
+  if(cell)cell.innerHTML='<span class="muted">Uploading… ('+(done+failed+1)+' of '+readyIdx.length+')</span>';
+  const f=new FormData();f.append('file',r.file);f.append('page_id',pageId);
+  f.append('caption',r.block.caption);f.append('scheduled_at',r.block.iso);
+  f.append('test_mode',$('bulkTestMode').checked);
+  try{
+   const{status,data}=await api('/api/upload',{method:'POST',body:f});
+   if(status===200&&data&&data.ok){done++;if(cell)cell.innerHTML='<span class="ok-text">✓ Added to queue</span>'}
+   else{failed++;if(cell)cell.innerHTML='<span class="err-text">Failed: '+esc(data&&data.error||'unknown error')+'</span>'}
+  }catch(e){failed++;if(cell)cell.innerHTML='<span class="err-text">Failed: network error</span>'}
+  $('bulkProgressBar').style.width=Math.round((done+failed)/readyIdx.length*100)+'%';
+  msg.innerHTML='<div class="success-note">Adding videos… '+done+' added'+(failed?', '+failed+' failed':'')+' of '+readyIdx.length+'.</div>';
+ }
+ btn.disabled=false;
+ msg.innerHTML='<div class="'+(failed?'warning':'success-note')+'">Done: '+done+' video(s) added to the queue'+(failed?', '+failed+' failed — see red rows above':'')+'. They will publish automatically at their set times.</div>';
+ toast(done+' video(s) added to queue');
+ loadAll();
 }
 const qs=new URLSearchParams(location.search);
 if(qs.get('connected')){$('banner').innerHTML='<div class="success-note">Pages connected: '+esc(qs.get('connected'))+'</div>';history.replaceState(null,'',location.pathname)}
