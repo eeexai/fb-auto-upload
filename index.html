@@ -1,55 +1,245 @@
-<!doctype html><html lang="ur"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FB Auto Upload</title>
-<style>body{font-family:sans-serif;max-width:640px;margin:16px auto;padding:0 12px;background:#f5f6f7}
-input,textarea,select,button{width:100%;padding:10px;margin:6px 0;font-size:16px;box-sizing:border-box}
-button{background:#1877f2;color:#fff;border:0;border-radius:8px;cursor:pointer}
-.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0}
-small{color:#666}</style></head><body>
-<h2>📤 FB Auto Upload</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eeex FB Auto Upload</title>
+<style>
+:root{--bg:#0b1018;--panel:#121a25;--panel2:#172231;--line:#253346;--text:#eef4fb;--muted:#91a1b5;--accent:#6ee7b7;--accent2:#38bdf8;--red:#fb7185;--amber:#fbbf24;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#183044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:248px;padding:26px 16px;border-right:1px solid var(--line);background:#0d141e;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;font-weight:800;letter-spacing:-.4px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#6ee7b7,#38bdf8);display:grid;place-items:center;color:#082019;font-weight:900;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.4px}.nav-label{font-size:10px;color:#62758a;letter-spacing:1.5px;font-weight:800;padding:12px 12px 8px}.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;margin:3px 0;border-radius:12px;background:transparent;color:#aab8c8;text-align:left;font-weight:600}.nav button:hover,.nav button.active{background:#1a2937;color:var(--accent)}.nav .ico{width:19px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:14px 10px;color:var(--muted);font-size:12px}.online{display:flex;align-items:center;gap:8px;color:#a9b8c9;margin-bottom:14px}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px #6ee7b7}.main{margin-left:248px;width:calc(100% - 248px);padding:30px clamp(18px,4vw,54px) 60px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}.topbar h1{font-size:26px;letter-spacing:-.8px;margin:3px 0 0}.top-right{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:#111b27;border-radius:999px;padding:8px 12px;color:#a9b8c9;font-size:12px}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#34576b,#1d3445);font-weight:800;color:#c5f7e5}.screen{display:none}.screen.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 22px}.section-head h2{font-size:22px;letter-spacing:-.5px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,rgba(24,36,51,.96),rgba(17,26,38,.98));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 35px #00000012}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:11px;background:#213344;display:grid;place-items:center;color:var(--accent);font-size:16px}.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:13px 0 0}.stat-foot{color:#7890a5;font-size:11px;margin-top:2px}.home-grid{grid-template-columns:1.35fr 1fr}.next-card{min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 85% 20%,#16443e 0,transparent 40%),linear-gradient(145deg,#172a35,#121c28)}.countdown{font-size:clamp(35px,5vw,52px);font-weight:850;letter-spacing:-2px;margin:8px 0;color:#d5fff0}.time-row{display:flex;gap:8px;flex-wrap:wrap}.time-chip{border:1px solid #34514f;background:#16332f;color:#9cf3d0;border-radius:9px;padding:6px 10px;font-size:12px}.queue-mini{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #253346}.queue-mini:last-child{border:0}.thumb{width:54px;height:42px;border-radius:9px;background:linear-gradient(135deg,#32526b,#182d3c);display:grid;place-items:center;color:#a9d9e9;font-size:18px;flex-shrink:0}.grow{flex:1;min-width:0}.grow strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow small{color:var(--muted);font-size:11px}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.2px;background:#203b35;color:#8ce8c1}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.status.failed{background:#422630;color:#ff9aa9}.status.publishing{background:#3c3421;color:#ffd77a}.status.scheduled{background:#213349;color:#9bd6ff}.status.published{background:#203b35;color:#8ce8c1}.btn{padding:11px 16px;border-radius:11px;background:var(--accent);color:#092018;font-weight:800;font-size:13px;box-shadow:0 5px 16px #6ee7b71c}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.secondary{background:#1b2a39;color:#d7e4f0;border:1px solid #31465b;box-shadow:none}.btn.ghost{background:transparent;color:#b9c7d6;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#3b2029;color:#ff9aa9;border:1px solid #63313f;box-shadow:none}.btn.small{padding:7px 10px;font-size:11px;border-radius:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}.field label{font-size:12px;color:#b5c4d4;font-weight:700}.field input,.field textarea,.field select,.search{width:100%;border:1px solid #2a3a4d;background:#0e1722;color:var(--text);border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:#4caa91;box-shadow:0 0 0 3px #6ee7b71a}.field textarea{min-height:112px;resize:vertical}.hint{color:#8295a9;font-size:11px}.warning{border:1px solid #66512c;background:#302817;color:#f5d58c;padding:12px 14px;border-radius:12px;font-size:12px;margin:12px 0}.success-note{border:1px solid #285447;background:#142d28;color:#9ce8c9;padding:12px 14px;border-radius:12px;font-size:12px;margin:12px 0}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.page-group{margin-bottom:22px}.group-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.fb-badge{width:28px;height:28px;border-radius:9px;background:#203a58;color:#9bcaff;display:grid;place-items:center;font-weight:900}.group-head strong{font-size:14px}.group-head small{color:var(--muted);font-size:11px;margin-left:auto}.page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-card{display:flex;align-items:center;gap:13px}.page-pic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:900;color:#e5f5ff;background:linear-gradient(145deg,#42677c,#203748);font-size:16px;flex-shrink:0}.page-pic.gold{background:linear-gradient(145deg,#8d6940,#42331f)}.page-meta{flex:1;min-width:0}.page-meta strong{display:block;font-size:14px}.page-meta small{display:block;color:var(--muted);font-size:11px}.switch{position:relative;width:44px;height:25px;display:inline-block;flex-shrink:0}.switch input{display:none}.slider{position:absolute;inset:0;background:#344354;border-radius:99px;transition:.2s}.slider:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:#b7c5d2;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:#238568}.switch input:checked+.slider:before{transform:translateX(19px);background:#eafff6}.drop{border:1px dashed #3b566b;background:#101c29;border-radius:15px;padding:30px 18px;text-align:center;cursor:pointer}.drop:hover{border-color:var(--accent)}.drop .upload-ico{font-size:28px;color:var(--accent)}.drop strong{display:block;margin:6px 0}.drop small{color:var(--muted)}.quick-times{display:flex;gap:8px;flex-wrap:wrap}.quick-times button{padding:9px 16px;border-radius:10px;border:1px solid #2b4053;background:#132231;color:#d2e1ee;font-weight:750}.quick-times button.selected{background:#1b473d;border-color:#4caa91;color:#a8f5d5}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:15px}.toolbar .search{max-width:280px}.toolbar select{border:1px solid #2a3a4d;background:#0e1722;color:var(--text);border-radius:10px;padding:11px}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;min-width:660px}.table th{text-align:left;color:#8397aa;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #223143;font-size:12px;color:#d4deea}.table tr:last-child td{border:0}.video-cell{display:flex;align-items:center;gap:10px;min-width:190px}.mini-thumb{width:42px;height:34px;border-radius:7px;background:linear-gradient(135deg,#36546a,#182a3a);display:grid;place-items:center}.muted{color:var(--muted)}.bar{height:10px;border-radius:99px;background:#263648;overflow:hidden;margin:12px 0}.bar span{display:block;width:62%;height:100%;background:linear-gradient(90deg,#6ee7b7,#38bdf8);border-radius:99px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{display:block;font-size:13px}.setting-row small{color:var(--muted);font-size:11px}.modal-back{display:none;position:fixed;inset:0;background:#03070bc9;z-index:20;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{width:min(460px,100%);background:#14202d;border:1px solid #314357;border-radius:20px;padding:24px;box-shadow:0 25px 90px #0009}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}.mobile-menu{display:none}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#173a3b,transparent 50%),#0b1018}.login-box{width:min(390px,100%);text-align:center}.login-box .logo{margin:0 auto 18px;width:54px;height:54px;font-size:24px}.login-box h1{font-size:25px;margin:0;letter-spacing:-.8px}.login-box p{color:var(--muted);font-size:13px;margin:7px 0 25px}.login-box .field{text-align:left}.login-box .btn{width:100%;padding:13px}.login-note{font-size:11px;color:#62758a;margin-top:20px}.hidden{display:none!important}.toast{position:fixed;right:20px;bottom:20px;background:#183b32;border:1px solid #36775f;color:#b5f5d9;padding:12px 16px;border-radius:12px;z-index:40;box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.sidebar{width:72px;padding:22px 9px}.brand{padding:0 8px 28px}.brand .brand-text,.nav-label,.nav button span:not(.ico),.side-bottom .side-copy{display:none}.nav button{justify-content:center;padding:13px 8px}.main{margin-left:72px;width:calc(100% - 72px);padding:24px 20px 50px}.stats{grid-template-columns:repeat(2,1fr)}.home-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.sidebar{width:100%;height:66px;inset:auto 0 0;flex-direction:row;padding:7px 8px;border-right:0;border-top:1px solid var(--line);justify-content:space-around;background:#0d141ef5}.brand,.side-bottom{display:none}.nav{display:flex;width:100%;justify-content:space-around;gap:2px}.nav button{width:auto;min-width:42px;margin:0;padding:9px 10px;flex-direction:column;gap:1px;font-size:9px}.nav button span:not(.ico){display:block!important;font-size:9px}.nav .ico{font-size:16px}.nav-label{display:none}.main{margin:0;width:100%;padding:22px 15px 90px}.topbar{margin-bottom:24px}.topbar h1{font-size:21px}.pill{display:none}.stats{gap:10px}.card{padding:16px;border-radius:15px}.stat-value{font-size:25px}.section-head{align-items:flex-start;flex-direction:column}.page-grid,.two,.three{grid-template-columns:1fr}.page-card{padding:14px}.toolbar .search{max-width:none;flex:1;min-width:140px}.toolbar select{flex:1}.countdown{font-size:39px}.table{min-width:620px}}
+
+/* Eex Automation refinement: quieter surfaces, polished navigation and restrained motion */
+:root{--radius:16px;--line:#223044;--accent:#70e3bd}
+body{background:radial-gradient(ellipse at 78% -18%,#17313a 0,transparent 36%),#0b1018}
+.sidebar{width:236px;padding:25px 14px;background:linear-gradient(180deg,#101a25 0%,#0c141e 72%);border-right:1px solid #202d3d;box-shadow:12px 0 40px #00000014}
+.brand{padding:2px 10px 32px;gap:12px}.logo{width:38px;height:38px;border-radius:13px;box-shadow:0 5px 22px #6ee7b729;letter-spacing:-1px}
+.brand-text{font-size:16px;letter-spacing:-.65px}.brand small{font-size:9px;letter-spacing:1.65px;margin-top:2px;color:#71869b}
+.nav-label{padding:13px 13px 7px;color:#63778d;font-size:9px;letter-spacing:1.7px}
+.nav button{position:relative;gap:13px;padding:11px 13px;margin:4px 0;border:1px solid transparent;border-radius:11px;color:#91a2b5;font-size:13px;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.nav button:hover{background:#162432;color:#dcebe9;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(90deg,#17352f,#142631);border-color:#25473f;color:#9af0d0;box-shadow:inset 2px 0 #70e3bd}
+.nav button.active:after{content:"";position:absolute;right:12px;width:5px;height:5px;border-radius:50%;background:#70e3bd;box-shadow:0 0 9px #70e3bd}
+.nav .ico{width:20px;font-size:16px;opacity:.9}.side-bottom{border-top:1px solid #1e2c3c;padding:17px 10px 5px;margin-top:auto}
+.main{margin-left:236px;width:calc(100% - 236px);padding-top:34px}.topbar{margin-bottom:34px}.topbar h1{font-size:25px;font-weight:760}.eyebrow{font-size:10px;letter-spacing:1.8px}
+.card{background:linear-gradient(145deg,#151f2c,#111a25);border-color:#223044;box-shadow:0 8px 28px #0000000b;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.card:hover{border-color:#30475a;box-shadow:0 12px 34px #00000020}.stats .card:hover,.page-card:hover{transform:translateY(-3px)}
+.stat-icon{background:#1c2c39;border:1px solid #263b4b}.stat-value{font-variant-numeric:tabular-nums}.next-card{background:radial-gradient(circle at 88% 14%,#164139 0,transparent 36%),linear-gradient(145deg,#152a32,#111b26)}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}.btn:hover{box-shadow:0 7px 20px #6ee7b725}.btn:active{transform:scale(.98)}
+.field input,.field textarea,.field select,.search,.toolbar select{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.drop{transition:border-color .2s ease,background .2s ease,transform .2s ease}.drop:hover{background:#132331;transform:translateY(-2px)}
+.screen.active{animation:screenIn .32s cubic-bezier(.2,.7,.2,1) both}
+.screen.active .card{animation:cardIn .42s ease both}.screen.active .card:nth-child(2){animation-delay:.04s}.screen.active .card:nth-child(3){animation-delay:.08s}.screen.active .card:nth-child(4){animation-delay:.12s}
+@keyframes screenIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 #70e3bd00}50%{box-shadow:0 0 0 5px #70e3bd0a}}
+.dot{animation:dotPulse 2.4s ease-in-out infinite}@keyframes dotPulse{0%,100%{opacity:.75;box-shadow:0 0 5px #70e3bd}50%{opacity:1;box-shadow:0 0 13px #70e3bd}}
+.countdown{text-shadow:0 0 25px #70e3bd20;animation:countGlow 4s ease-in-out infinite}@keyframes countGlow{0%,100%{text-shadow:0 0 12px #70e3bd12}50%{text-shadow:0 0 24px #70e3bd35}}
+.status{letter-spacing:.25px}.status:before{box-shadow:0 0 7px currentColor}
+.table tbody tr{transition:background .18s ease}.table tbody tr:hover{background:#ffffff06}
+@media(max-width:900px){.sidebar{width:72px}.main{margin-left:72px;width:calc(100% - 72px)}}
+@media(max-width:600px){.sidebar{height:70px;background:#0d1721f5;backdrop-filter:blur(18px);box-shadow:0 -8px 35px #0004}.nav button{border-radius:10px;padding:8px 9px}.nav button.active{box-shadow:inset 0 2px #70e3bd;background:#17332f}.nav button.active:after{display:none}.nav button:hover{transform:translateY(-2px)}.main{margin:0;width:100%;padding-top:23px}.topbar{margin-bottom:25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login">
+ <div class="login-box"><div class="logo">E</div><h1>Eeex FB Auto Upload</h1><p>Your private publishing workspace</p>
+ <div class="field"><label>Dashboard password</label><input id="loginPassword" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()"></div>
+ <div id="loginError" class="warning hidden">Wrong password. Please try again.</div>
+ <button class="btn" id="loginBtn" onclick="login()">Unlock dashboard <span>→</span></button><div class="login-note">PRIVATE WORKSPACE</div>
+ </div>
+</section>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">E</div><div class="brand-text">Eeex Automation<small>FB AUTO UPLOAD</small></div></div>
+ <div class="nav-label">WORKSPACE</div><nav class="nav">
+ <button class="active" data-screen="home" onclick="showScreen('home')"><span class="ico">⌂</span><span>Dashboard</span></button>
+ <button data-screen="pages" onclick="showScreen('pages')"><span class="ico">▣</span><span>Pages</span></button>
+ <button data-screen="add" onclick="showScreen('add')"><span class="ico">＋</span><span>Add video</span></button>
+ <button data-screen="bulk" onclick="showScreen('bulk')"><span class="ico">⇧</span><span>Bulk upload</span></button>
+ <button data-screen="queue" onclick="showScreen('queue')"><span class="ico">◷</span><span>Queue</span></button>
+ <button data-screen="history" onclick="showScreen('history')"><span class="ico">◴</span><span>History</span></button>
+ <div class="nav-label">PREFERENCES</div>
+ <button data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙</span><span>Settings</span></button>
+ </nav>
+ <div class="side-bottom"><div class="online"><span class="dot"></span> Supabase connected</div><div class="side-copy">Private workspace<br>Pakistan time (PKT)</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="crumb">OVERVIEW</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-right"><div class="pill">◷ Pakistan Standard Time · PKT</div><div class="avatar">E</div></div></header>
 <div id="banner"></div>
-<div class="card"><b>Password</b><input id="pw" type="password" placeholder="Admin password">
-<button onclick="save()">Save / Load</button></div>
-<div class="card"><b>1) Facebook Pages</b><div id="pages">—</div>
-<button onclick="connect()">➕ Facebook login karke Pages connect karo</button></div>
-<div class="card"><b>2) Video queue me dalo</b>
-<select id="page"></select>
-<input id="file" type="file" accept="video/mp4">
-<textarea id="caption" rows="4" placeholder="Caption yahan paste karo"></textarea>
-<label>Publish time (Pakistan time)</label><input id="when" type="datetime-local">
-<div><button onclick="quick(6,0)">Agla 06:00</button><button onclick="quick(13,0)">Agla 13:00</button>
-<button onclick="quick(21,30)">Agla 21:30</button></div>
-<label><input id="test" type="checkbox" style="width:auto"> Test mode (Facebook DRAFT, public nahi hoga)</label>
-<button onclick="upload()">⬆️ Queue me dal do</button><div id="msg"></div></div>
-<div class="card"><b>3) Queue</b><div id="queue">—</div><button onclick="load()">Refresh</button></div>
+
+<section id="home" class="screen active">
+ <div class="section-head"><div><h2>Publishing overview</h2><div class="sub">Your scheduled videos, Pages and publishing status.</div></div><button class="btn" onclick="showScreen('add')">＋ Add video</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">In queue <span class="stat-icon">◷</span></div><div class="stat-value" id="statQueue">–</div><div class="stat-foot">Waiting to publish</div></div>
+  <div class="card"><div class="stat-top">Total Pages <span class="stat-icon">▣</span></div><div class="stat-value" id="statPages">–</div><div class="stat-foot" id="statPagesFoot">Connected Pages</div></div>
+  <div class="card"><div class="stat-top">Published <span class="stat-icon">✓</span></div><div class="stat-value" id="statPublished">–</div><div class="stat-foot">In recent history</div></div>
+  <div class="card"><div class="stat-top">Failed <span class="stat-icon" style="color:var(--red)">!</span></div><div class="stat-value" id="statFailed">–</div><div class="stat-foot">Needs your attention</div></div>
+ </div>
+ <div class="grid home-grid">
+  <div class="card next-card"><div><div class="eyebrow">NEXT PUBLISH</div><div class="sub" id="nextInfo">No video scheduled yet</div><div class="countdown" id="countdown">--:--:--</div><div class="time-row"><span class="time-chip" id="nextWhen">Add a video to start</span></div></div><div class="sub">Publishing runs automatically, even if your phone and internet are off.</div></div>
+  <div class="card"><div class="section-head" style="margin-bottom:8px"><div><h2 style="font-size:16px">Up next</h2><div class="sub">Your next scheduled videos</div></div><button class="btn ghost small" onclick="showScreen('queue')">View queue →</button></div>
+   <div id="upNext"><div class="sub" style="padding:14px 0">Queue is empty.</div></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="section-head" style="margin-bottom:4px"><div><h2 style="font-size:16px">Daily publishing slots</h2><div class="sub">Pakistan Standard Time (PKT)</div></div><span class="status published">Automation active</span></div><div class="grid three"><div><div class="stat-value" style="font-size:22px">06:00</div><div class="sub">Morning</div></div><div><div class="stat-value" style="font-size:22px">13:00</div><div class="sub">Afternoon</div></div><div><div class="stat-value" style="font-size:22px">21:30</div><div class="sub">Night</div></div></div></div>
+</section>
+
+<section id="pages" class="screen">
+ <div class="section-head"><div><h2>Connected Pages</h2><div class="sub">Pages connected through Facebook login. Turn a Page off to pause its publishing.</div></div><button class="btn" onclick="connect()">＋ Connect Facebook Pages</button></div>
+ <div id="pagesList"><div class="card sub">Loading…</div></div>
+ <div class="success-note">To add Pages from another Facebook ID, log in to that ID in your browser first, then use Connect. Grouping Pages by Facebook ID is not active yet — all Pages appear in one list for now.</div>
+</section>
+
+<section id="add" class="screen">
+ <div class="section-head"><div><h2>Add a video</h2><div class="sub">Upload a video and set its publishing time.</div></div></div>
+ <div class="grid two">
+  <div class="card"><div class="field"><label>Select Facebook Page</label><select id="addPage"></select></div>
+   <div class="field"><label>Video file</label><div class="drop" id="dropZone" onclick="document.getElementById('videoFile').click()"><div class="upload-ico">⇧</div><strong id="fileName">Drag &amp; drop your video here</strong><small>or click to browse · MP4</small><input id="videoFile" type="file" accept="video/mp4" hidden onchange="fileChosen(this)"></div><div class="hint">Maximum file size: <b style="color:#f5d58c">50 MB per video</b>.</div></div>
+   <div class="field"><label>Caption</label><textarea id="caption" placeholder="Write your post caption..."></textarea></div>
+   <div class="field"><label>First comment <span class="muted">(coming soon — not active yet)</span></label><input placeholder="First comment is not supported yet" disabled></div>
+  </div>
+  <div class="card"><div class="field"><label>Publishing time · PKT</label><div class="quick-times"><button onclick="pickTime(this,6,0)">06:00</button><button onclick="pickTime(this,13,0)">13:00</button><button onclick="pickTime(this,21,30)">21:30</button></div></div>
+   <div class="field"><label>Custom date &amp; time</label><input type="datetime-local" id="customDate"></div>
+   <div class="setting-row"><div><strong>Test mode</strong><small>Creates a Facebook DRAFT. It will not go public.</small></div><label class="switch"><input type="checkbox" id="testMode"><span class="slider"></span></label></div>
+   <div class="success-note">The video file is automatically deleted from storage after successful publishing.</div>
+   <div id="addMsg"></div>
+   <button class="btn" id="addBtn" style="width:100%;margin-top:12px" onclick="upload()">Add to queue →</button>
+  </div>
+ </div>
+</section>
+
+<section id="bulk" class="screen">
+ <div class="section-head"><div><h2>Bulk upload</h2><div class="sub">Import a CSV/Excel schedule with a ZIP of videos.</div></div><span class="status publishing">Coming soon</span></div>
+ <div class="card"><div class="warning" style="margin-top:0">Bulk CSV/ZIP upload is <b>not active yet</b>. This screen is a preview of the planned feature. For now, add videos one by one from Add video.</div>
+ <div class="grid two">
+  <div class="field"><label>1. CSV / Excel schedule file</label><div class="drop" style="opacity:.55;cursor:not-allowed"><div class="upload-ico">▤</div><strong>Choose schedule file</strong><small>.CSV, .XLSX</small></div></div>
+  <div class="field"><label>2. ZIP of videos</label><div class="drop" style="opacity:.55;cursor:not-allowed"><div class="upload-ico">▣</div><strong>Choose ZIP archive</strong><small>.ZIP · filenames must match the CSV</small></div></div>
+ </div>
+ <button class="btn" disabled style="opacity:.5;cursor:not-allowed">Preview import →</button></div>
+</section>
+
+<section id="queue" class="screen">
+ <div class="section-head"><div><h2>Publishing queue</h2><div class="sub">Scheduled videos and their publishing status.</div></div><div class="actions"><button class="btn ghost" onclick="loadAll()">Refresh</button><button class="btn" onclick="showScreen('add')">＋ Add video</button></div></div>
+ <div class="toolbar"><input class="search" id="queueSearch" placeholder="Search captions or Pages..." oninput="renderQueue()"><select id="queueStatusFilter" onchange="renderQueue()"><option value="">All statuses</option><option value="pending">Scheduled</option><option value="publishing">Publishing</option><option value="published">Published</option><option value="failed">Failed</option></select></div>
+ <div class="card table-wrap"><table class="table"><thead><tr><th>Video</th><th>Page</th><th>Publish time (PKT)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="queueBody"></tbody></table><div id="noResults" class="sub hidden" style="padding:20px">No matching videos found.</div></div>
+</section>
+
+<section id="history" class="screen">
+ <div class="section-head"><div><h2>Publishing history</h2><div class="sub">Videos that have already been published.</div></div></div>
+ <div class="card table-wrap"><table class="table"><thead><tr><th>Published video</th><th>Page</th><th>Date &amp; time (PKT)</th><th>Status</th></tr></thead><tbody id="historyBody"></tbody></table><div id="noHistory" class="sub hidden" style="padding:20px">Nothing published yet.</div></div>
+ <div class="success-note">Published video files are automatically removed from storage. View counts are not available yet.</div>
+</section>
+
+<section id="settings" class="screen">
+ <div class="section-head"><div><h2>Settings</h2><div class="sub">Storage, backend and dashboard security.</div></div></div>
+ <div class="grid two">
+  <div class="card"><h2 style="font-size:16px;margin:0">Storage</h2><div class="sub">Supabase free storage</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:22px"><span class="stat-value" style="font-size:31px">1 GB</span><span class="muted">total · 50 MB per video</span></div><div class="success-note">Auto-delete is on: video files are deleted from storage after successful publishing. A live usage meter is not active yet.</div></div>
+  <div class="card"><h2 style="font-size:16px;margin:0">Backend</h2><div class="sub">Current backend connection</div><div class="field" style="margin-top:20px"><label>Backend</label><select disabled><option selected>Supabase (current)</option><option>Cloudflare (future option)</option><option>Oracle (future option)</option></select></div><div class="hint">Backend switching is planned for later. The live backend is Supabase.</div><div class="setting-row"><div><strong>Connection status</strong><small>Supabase project</small></div><span class="status published">Connected</span></div></div>
+  <div class="card"><h2 style="font-size:16px;margin:0">Dashboard security</h2><div class="sub">Your dashboard is protected by a password.</div><div class="warning">Changing the password from here is not active yet. Ask Muse to change it in Supabase secrets.</div><button class="btn ghost" onclick="logout()">Lock dashboard</button></div>
+  <div class="card"><h2 style="font-size:16px;margin:0">Publishing defaults</h2><div class="sub">Timezone and daily schedule</div><div class="setting-row"><div><strong>Timezone</strong><small>Pakistan Standard Time</small></div><b>UTC +05:00</b></div><div class="setting-row"><div><strong>Daily slots</strong><small>06:00 · 13:00 · 21:30</small></div><span class="status published">Active</span></div><div class="setting-row"><div><strong>Per-video limit</strong><small>Maximum upload size</small></div><b>50 MB</b></div></div>
+ </div>
+</section>
+</main></div>
+<div class="toast" id="toast"></div>
 <script>
 const API='https://qfxsnnjgrjbvowmvloko.supabase.co/functions/v1/app';
-const pw=document.getElementById('pw'),page=document.getElementById('page'),
-file=document.getElementById('file'),caption=document.getElementById('caption'),
-when=document.getElementById('when'),test=document.getElementById('test'),msg=document.getElementById('msg');
-pw.value=sessionStorage.getItem('pw')||'';
-const H=()=>({'x-admin-password':pw.value});
-const qs=new URLSearchParams(location.search);
-if(qs.get('connected'))document.getElementById('banner').innerHTML='<div class="card">✅ Pages connect ho gaye: '+qs.get('connected')+'</div>';
-function save(){sessionStorage.setItem('pw',pw.value);load()}
-function connect(){sessionStorage.setItem('pw',pw.value);location.href=API+'/fb-start?pw='+encodeURIComponent(pw.value)}
-function quick(h,m){const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);
- when.value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
-async function load(){
- const pages=await fetch(API+'/api/pages',{headers:H()}).then(r=>r.json()).catch(()=>[]);
- const list=Array.isArray(pages)?pages:[];
- page.innerHTML=list.filter(p=>p.enabled).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
- document.getElementById('pages').innerHTML=list.map(p=>p.name+' '+(p.enabled?'✅ ON':'⏸ OFF')).join('<br>')||'Abhi koi page connect nahi';
- const q=await fetch(API+'/api/queue',{headers:H()}).then(r=>r.json()).catch(()=>[]);
- const items=Array.isArray(q)?q:[];
- document.getElementById('queue').innerHTML=items.map(i=>'<div>'+new Date(i.scheduled_at).toLocaleString()+' — <b>'+i.status+'</b>'+(i.test_mode?' (draft)':'')+
-  '<br><small>'+(i.fb_pages?.name||'')+' · '+(i.caption||'').slice(0,60)+(i.error?' · ⚠️ '+i.error:'')+'</small></div>').join('<hr>')||'Queue khaali hai';
+let PW=sessionStorage.getItem('pw')||'', PAGES=[], QUEUE=[];
+const H=()=>({'x-admin-password':PW});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const titles={home:['OVERVIEW','Dashboard'],pages:['ACCOUNTS','Pages'],add:['CREATE','Add video'],bulk:['IMPORT','Bulk upload'],queue:['PUBLISHING','Queue'],history:['ARCHIVE','History'],settings:['PREFERENCES','Settings']};
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));$('crumb').textContent=titles[id][0];$('pageTitle').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'})}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),3200)}
+async function api(path,opts){const r=await fetch(API+path,{...opts,headers:{...H(),...(opts&&opts.headers||{})}});let d=null;try{d=await r.json()}catch(e){}return{status:r.status,data:d}}
+async function login(){PW=$('loginPassword').value.trim();if(!PW)return;$('loginBtn').disabled=true;$('loginBtn').textContent='Checking…';
+ const{status}=await api('/api/pages');$('loginBtn').disabled=false;$('loginBtn').innerHTML='Unlock dashboard <span>→</span>';
+ if(status===401){$('loginError').classList.remove('hidden');return}
+ sessionStorage.setItem('pw',PW);enter()}
+function logout(){sessionStorage.removeItem('pw');location.reload()}
+function enter(){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');loadAll()}
+function connect(){sessionStorage.setItem('pw',PW);location.href=API+'/fb-start?pw='+encodeURIComponent(PW)}
+const fmtPKT=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+const statusMeta=s=>({pending:['scheduled','Scheduled'],publishing:['publishing','Publishing'],published:['published','Published'],failed:['failed','Failed']}[s]||['scheduled',s]);
+async function loadAll(){
+ const p=await api('/api/pages');PAGES=Array.isArray(p.data)?p.data:[];
+ const q=await api('/api/queue');QUEUE=Array.isArray(q.data)?q.data:[];
+ renderPages();renderQueue();renderHistory();renderHome();
 }
-async function upload(){msg.textContent='Upload ho raha hai…';
- const f=new FormData();f.append('file',file.files[0]);f.append('page_id',page.value);
- f.append('caption',caption.value);f.append('scheduled_at',new Date(when.value).toISOString());
- f.append('test_mode',test.checked);
- const r=await fetch(API+'/api/upload',{method:'POST',headers:H(),body:f}).then(r=>r.json()).catch(e=>({error:String(e)}));
- msg.textContent=r.ok?'✅ Queue me lag gayi':'⚠️ '+(r.error||'error');load()}
-if(pw.value)load();
-</script></body></html>
+function renderHome(){
+ const pending=QUEUE.filter(i=>i.status==='pending'||i.status==='publishing');
+ $('statQueue').textContent=String(pending.length).padStart(2,'0');
+ $('statPages').textContent=String(PAGES.length).padStart(2,'0');
+ $('statPagesFoot').textContent=PAGES.filter(p=>p.enabled).length+' active';
+ $('statPublished').textContent=String(QUEUE.filter(i=>i.status==='published').length).padStart(2,'0');
+ $('statFailed').textContent=String(QUEUE.filter(i=>i.status==='failed').length).padStart(2,'0');
+ const next=pending.filter(i=>new Date(i.scheduled_at)>new Date()).sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at))[0];
+ window._nextAt=next?new Date(next.scheduled_at):null;
+ $('nextInfo').textContent=next?('Next scheduled post · '+(next.fb_pages?.name||'')):'No video scheduled yet';
+ $('nextWhen').textContent=next?(fmtPKT(next.scheduled_at)+' PKT'+(next.test_mode?' · Draft test':'')):'Add a video to start';
+ const up=pending.sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at)).slice(0,3);
+ $('upNext').innerHTML=up.length?up.map(i=>{const[c,l]=statusMeta(i.status);return '<div class="queue-mini"><div class="thumb">▶</div><div class="grow"><strong>'+esc((i.caption||'Untitled video').split('\n')[0])+'</strong><small>'+esc(i.fb_pages?.name||'')+' · '+fmtPKT(i.scheduled_at)+'</small></div><span class="status '+c+'">'+l+'</span></div>'}).join(''):'<div class="sub" style="padding:14px 0">Queue is empty.</div>';
+}
+setInterval(()=>{const c=$('countdown');if(!c)return;if(!window._nextAt){c.textContent='--:--:--';return}let s=Math.max(0,Math.floor((window._nextAt-Date.now())/1000));const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');c.textContent=h+':'+m+':'+x},1000);
+function renderPages(){
+ $('addPage').innerHTML=PAGES.filter(p=>p.enabled).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')||'<option value="">No active Page — connect a Page first</option>';
+ $('pagesList').innerHTML=PAGES.length?'<div class="grid page-grid">'+PAGES.map(p=>'<div class="card page-card"><div class="page-pic">'+esc(p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</div><div class="page-meta"><strong>'+esc(p.name)+'</strong><small>'+(p.enabled?'Active — publishing on':'Paused — publishing off')+'</small></div><label class="switch"><input type="checkbox" '+(p.enabled?'checked':'')+' onchange="togglePage(\''+p.id+'\',this)"><span class="slider"></span></label></div>').join('')+'</div>'
+ :'<div class="card"><h2 style="font-size:16px;margin:0 0 6px">No Pages connected yet</h2><div class="sub">Use Connect Facebook Pages and allow access. Your Pages will appear here.</div></div>';
+}
+async function togglePage(id,el){const{status}=await api('/api/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,enabled:el.checked})});
+ if(status!==200){el.checked=!el.checked;toast('Could not update. Try again.');return}
+ const p=PAGES.find(x=>x.id===id);if(p)p.enabled=el.checked;toast((p?p.name:'Page')+(el.checked?' enabled':' paused'));renderPages();renderHome()}
+function pickTime(btn,h,m){document.querySelectorAll('.quick-times button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const now=new Date(),pkt=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
+ const d=new Date(pkt);d.setHours(h,m,0,0);if(d<=pkt)d.setDate(d.getDate()+1);
+ const pad=n=>String(n).padStart(2,'0');
+ $('customDate').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function fileChosen(input){const f=input.files[0];if(!f)return;$('fileName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';
+ if(f.size>50*1024*1024)toast('Warning: this video is over the 50 MB limit.')}
+const dz=$('dropZone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='#6ee7b7'});
+dz.addEventListener('dragleave',()=>dz.style.borderColor='');
+dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='';const f=e.dataTransfer.files[0];if(!f)return;
+ const dt=new DataTransfer();dt.items.add(f);$('videoFile').files=dt.files;fileChosen($('videoFile'))});
+async function upload(){
+ const file=$('videoFile').files[0],pageId=$('addPage').value,when=$('customDate').value;
+ const msg=$('addMsg');
+ if(!pageId){msg.innerHTML='<div class="warning">Connect and enable a Facebook Page first.</div>';return}
+ if(!file){msg.innerHTML='<div class="warning">Choose a video file first.</div>';return}
+ if(file.size>50*1024*1024){msg.innerHTML='<div class="warning">This video is over 50 MB. Please use a smaller file.</div>';return}
+ if(!when){msg.innerHTML='<div class="warning">Pick a publishing time first.</div>';return}
+ $('addBtn').disabled=true;$('addBtn').textContent='Uploading…';
+ const f=new FormData();f.append('file',file);f.append('page_id',pageId);
+ f.append('caption',$('caption').value);
+ // datetime-local is entered as PKT wall time; convert to UTC instant
+ f.append('scheduled_at',new Date(when+':00+05:00').toISOString());
+ f.append('test_mode',$('testMode').checked);
+ const{status,data}=await api('/api/upload',{method:'POST',body:f});
+ $('addBtn').disabled=false;$('addBtn').innerHTML='Add to queue →';
+ if(status===200&&data&&data.ok){msg.innerHTML='<div class="success-note">Added to the queue. It will publish at '+fmtPKT(new Date(when+':00+05:00').toISOString())+' PKT.</div>';
+  $('videoFile').value='';$('fileName').textContent='Drag & drop your video here';$('caption').value='';loadAll()}
+ else msg.innerHTML='<div class="warning">Upload failed: '+esc(data&&data.error||'unknown error')+'</div>';
+}
+function renderQueue(){
+ const q=($('queueSearch').value||'').toLowerCase(),s=$('queueStatusFilter').value;
+ const rows=QUEUE.filter(i=>(!s||i.status===s)&&(!q||((i.caption||'')+' '+(i.fb_pages?.name||'')).toLowerCase().includes(q)));
+ $('queueBody').innerHTML=rows.map(i=>{const[c,l]=statusMeta(i.status);
+  return '<tr><td><div class="video-cell"><div class="mini-thumb">▶</div><div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b>'+(i.test_mode?'<div class="muted">Draft test</div>':'')+(i.error?'<div class="muted" style="color:#ff9aa9">'+esc(i.error)+'</div>':'')+'</div></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status '+c+'">'+l+'</span></td><td>'+(i.status==='pending'||i.status==='failed'?'<button class="btn danger small" onclick="deleteItem(\''+i.id+'\')">Delete</button>':'<span class="muted">—</span>')+'</td></tr>'}).join('');
+ $('noResults').classList.toggle('hidden',rows.length!==0);
+}
+async function deleteItem(id){if(!confirm('Delete this queued video?'))return;
+ const{status}=await api('/api/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+ toast(status===200?'Video removed from queue.':'Could not delete. Try again.');loadAll()}
+function renderHistory(){
+ const rows=QUEUE.filter(i=>i.status==='published');
+ $('historyBody').innerHTML=rows.map(i=>'<tr><td><div class="video-cell"><div class="mini-thumb">▶</div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status published">Published</span></td></tr>').join('');
+ $('noHistory').classList.toggle('hidden',rows.length!==0);
+}
+const qs=new URLSearchParams(location.search);
+if(qs.get('connected')){$('banner').innerHTML='<div class="success-note">Pages connected: '+esc(qs.get('connected'))+'</div>';history.replaceState(null,'',location.pathname)}
+if(PW){api('/api/pages').then(({status})=>{if(status!==401)enter();else sessionStorage.removeItem('pw')})}
+</script>
+</body></html>
