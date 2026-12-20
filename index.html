@@ -66,7 +66,7 @@ tr.row-error td{background:#fb71850d}
  <div class="nav-label">WORKSPACE</div><nav class="nav">
  <button class="active" data-screen="home" onclick="showScreen('home')"><span class="ico">⌂</span><span>Dashboard</span></button>
  <button data-screen="pages" onclick="showScreen('pages')"><span class="ico">▣</span><span>Pages</span></button>
- <button data-screen="add" onclick="showScreen('add')"><span class="ico">＋</span><span>Add video</span></button>
+ <button data-screen="add" onclick="showScreen('add')"><span class="ico">＋</span><span>Add media</span></button>
  <button data-screen="bulk" onclick="showScreen('bulk')"><span class="ico">⇧</span><span>Bulk Add</span></button>
  <button data-screen="queue" onclick="showScreen('queue')"><span class="ico">◷</span><span>Queue</span></button>
  <button data-screen="history" onclick="showScreen('history')"><span class="ico">◴</span><span>History</span></button>
@@ -103,17 +103,17 @@ tr.row-error td{background:#fb71850d}
 </section>
 
 <section id="add" class="screen">
- <div class="section-head"><div><h2>Add a video</h2><div class="sub">Upload a video and set its publishing time.</div></div></div>
+ <div class="section-head"><div><h2>Add a video or image</h2><div class="sub">Upload a video or image and set its publishing time.</div></div></div>
  <div class="grid two">
   <div class="card"><div class="field"><label>Select Facebook Page</label><select id="addPage"></select></div>
-   <div class="field"><label>Video file</label><div class="drop" id="dropZone" onclick="document.getElementById('videoFile').click()"><div class="upload-ico">⇧</div><strong id="fileName">Drag &amp; drop your video here</strong><small>or click to browse · MP4</small><input id="videoFile" type="file" accept="video/mp4" hidden onchange="fileChosen(this)"></div><div class="hint">Maximum file size: <b style="color:#f5d58c">50 MB per video</b>.</div></div>
+   <div class="field"><label>Video or image file</label><div class="drop" id="dropZone" onclick="document.getElementById('videoFile').click()"><div class="upload-ico">⇧</div><strong id="fileName">Drag &amp; drop your video or image here</strong><small>or click to browse · MP4, JPG, PNG, WebP</small><input id="videoFile" type="file" accept="video/mp4,image/jpeg,image/png,image/webp" hidden onchange="fileChosen(this)"></div><div class="hint">Maximum file size: <b style="color:#f5d58c">50 MB per file</b>. Images publish as a photo post with your caption.</div></div>
    <div class="field"><label>Caption</label><textarea id="caption" placeholder="Write your post caption..."></textarea></div>
-   <div class="field"><label>First comment <span class="muted">(coming soon — not active yet)</span></label><input placeholder="First comment is not supported yet" disabled></div>
+   <div class="field"><label>First comment <span class="muted">(optional)</span></label><input id="firstComment" placeholder="e.g. @followers — posted by your Page right after publishing"><div class="hint">Posted exactly as written. Facebook does not guarantee that @followers sends a notification.</div></div>
   </div>
   <div class="card"><div class="field"><label>Publishing time · PKT</label><div class="quick-times"><button onclick="pickTime(this,6,0)">06:00</button><button onclick="pickTime(this,13,0)">13:00</button><button onclick="pickTime(this,21,30)">21:30</button></div></div>
    <div class="field"><label>Custom date &amp; time</label><input type="datetime-local" id="customDate"></div>
-   <div class="setting-row"><div><strong>Test mode</strong><small>Creates a Facebook DRAFT. It will not go public.</small></div><label class="switch"><input type="checkbox" id="testMode"><span class="slider"></span></label></div>
-   <div class="success-note">The video file is automatically deleted from storage after successful publishing.</div>
+   <div class="setting-row"><div><strong>Test mode</strong><small>Video: Facebook DRAFT. Image: unpublished photo. It will not go public.</small></div><label class="switch"><input type="checkbox" id="testMode"><span class="slider"></span></label></div>
+   <div class="success-note">The file is automatically deleted from storage after successful publishing.</div>
    <div id="addMsg"></div>
    <button class="btn" id="addBtn" style="width:100%;margin-top:12px" onclick="upload()">Add to queue →</button>
   </div>
@@ -121,7 +121,7 @@ tr.row-error td{background:#fb71850d}
 </section>
 
 <section id="bulk" class="screen">
- <div class="section-head"><div><h2>Bulk Add</h2><div class="sub">Paste one data block, drop all the videos, press one button. Captions and times are set automatically.</div></div><span class="status published">Zero effort</span></div>
+ <div class="section-head"><div><h2>Bulk Add</h2><div class="sub">Paste one data block, drop all the videos or images, press one button. Captions and times are set automatically.</div></div><span class="status published">Zero effort</span></div>
  <div class="grid two">
   <div class="card">
    <div class="field"><label>1 · Facebook Page</label><select id="bulkPage"></select></div>
@@ -133,16 +133,18 @@ Your full caption here, as many lines as you like.
 FILE: 08_The_Island_Where_You_Can_See_Tomorrow.mp4
 TIME: 2026-12-21 13:00
 Next caption here.
+COMMENT: @followers
 ---" oninput="renderBulk()"></textarea>
-   <div class="hint">One block per video: <b>FILE:</b> name, <b>TIME:</b> Pakistan time, then the caption, then <b>---</b> between videos.</div></div>
+   <div class="hint">One block per video: <b>FILE:</b> name, <b>TIME:</b> Pakistan time, then the caption, optional <b>COMMENT:</b> first-comment line, then <b>---</b> between items.</div></div>
   </div>
   <div class="card">
-   <div class="field"><label>3 · Drop all video files here</label>
-   <div class="drop" id="bulkDrop" onclick="document.getElementById('bulkFiles').click()"><div class="upload-ico">⇧</div><strong id="bulkDropText">Drag &amp; drop all videos here</strong><small>or click to select many files at once · MP4 · max 50 MB each</small>
-   <input id="bulkFiles" type="file" accept="video/mp4" multiple hidden onchange="bulkFilesChosen(this)"></div>
+   <div class="field"><label>3 · Drop all video / image files here</label>
+   <div class="drop" id="bulkDrop" onclick="document.getElementById('bulkFiles').click()"><div class="upload-ico">⇧</div><strong id="bulkDropText">Drag &amp; drop all files here</strong><small>or click to select many files at once · MP4, JPG, PNG, WebP · max 50 MB each</small>
+   <input id="bulkFiles" type="file" accept="video/mp4,image/jpeg,image/png,image/webp" multiple hidden onchange="bulkFilesChosen(this)"></div>
    <div class="hint">Files are matched to blocks by file name automatically. Nothing to rename or sort.</div></div>
+   <div class="field"><label>First comment for all <span class="muted">(optional)</span></label><input id="bulkFirstComment" placeholder="e.g. @followers"><div class="hint">A COMMENT: line inside a block overrides this. @followers notification is not guaranteed by Facebook.</div></div>
    <div id="bulkFileSummary" class="bulk-summary">No files selected yet.</div>
-   <div class="setting-row"><div><strong>Test mode</strong><small>Creates Facebook DRAFTS. They will not go public.</small></div><label class="switch"><input type="checkbox" id="bulkTestMode"><span class="slider"></span></label></div>
+   <div class="setting-row"><div><strong>Test mode</strong><small>Videos become DRAFTS, images unpublished. Nothing goes public.</small></div><label class="switch"><input type="checkbox" id="bulkTestMode"><span class="slider"></span></label></div>
    <div class="bulk-progress" id="bulkProgress"><span id="bulkProgressBar"></span></div>
    <div id="bulkMsg"></div>
    <button class="btn" id="bulkAddBtn" style="width:100%;margin-top:12px" onclick="bulkAddAll()">Add All to Queue →</button>
@@ -184,7 +186,7 @@ let PW=sessionStorage.getItem('pw')||'', PAGES=[], QUEUE=[];
 const H=()=>({'x-admin-password':PW});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const titles={home:['OVERVIEW','Dashboard'],pages:['ACCOUNTS','Pages'],add:['CREATE','Add video'],bulk:['IMPORT','Bulk Add'],queue:['PUBLISHING','Queue'],history:['ARCHIVE','History'],settings:['PREFERENCES','Settings']};
+const titles={home:['OVERVIEW','Dashboard'],pages:['ACCOUNTS','Pages'],add:['CREATE','Add media'],bulk:['IMPORT','Bulk Add'],queue:['PUBLISHING','Queue'],history:['ARCHIVE','History'],settings:['PREFERENCES','Settings']};
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));$('crumb').textContent=titles[id][0];$('pageTitle').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'})}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),3200)}
 async function api(path,opts){const r=await fetch(API+path,{...opts,headers:{...H(),...(opts&&opts.headers||{})}});let d=null;try{d=await r.json()}catch(e){}return{status:r.status,data:d}}
@@ -196,18 +198,19 @@ function logout(){sessionStorage.removeItem('pw');location.reload()}
 function enter(){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');loadAll()}
 function connect(){sessionStorage.setItem('pw',PW);location.href=API+'/fb-start?pw='+encodeURIComponent(PW)}
 const fmtPKT=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
-const statusMeta=s=>({pending:['scheduled','Scheduled'],publishing:['publishing','Publishing'],published:['published','Published'],failed:['failed','Failed']}[s]||['scheduled',s]);
+const statusMeta=s=>({pending:['scheduled','Scheduled'],processing:['publishing','Publishing'],publishing:['publishing','Publishing'],done:['published','Published'],published:['published','Published'],failed:['failed','Failed']}[s]||['scheduled',s]);
+const isDone=s=>s==='done'||s==='published';
 async function loadAll(){
  const p=await api('/api/pages');PAGES=Array.isArray(p.data)?p.data:[];
  const q=await api('/api/queue');QUEUE=Array.isArray(q.data)?q.data:[];
  renderPages();renderQueue();renderHistory();renderHome();
 }
 function renderHome(){
- const pending=QUEUE.filter(i=>i.status==='pending'||i.status==='publishing');
+ const pending=QUEUE.filter(i=>i.status==='pending'||i.status==='processing'||i.status==='publishing');
  $('statQueue').textContent=String(pending.length).padStart(2,'0');
  $('statPages').textContent=String(PAGES.length).padStart(2,'0');
  $('statPagesFoot').textContent=PAGES.filter(p=>p.enabled).length+' active';
- $('statPublished').textContent=String(QUEUE.filter(i=>i.status==='published').length).padStart(2,'0');
+ $('statPublished').textContent=String(QUEUE.filter(i=>isDone(i.status)).length).padStart(2,'0');
  $('statFailed').textContent=String(QUEUE.filter(i=>i.status==='failed').length).padStart(2,'0');
  const next=pending.filter(i=>new Date(i.scheduled_at)>new Date()).sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at))[0];
  window._nextAt=next?new Date(next.scheduled_at):null;
@@ -236,7 +239,7 @@ function pickTime(btn,h,m){document.querySelectorAll('.quick-times button').forE
  const pad=n=>String(n).padStart(2,'0');
  $('customDate').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function fileChosen(input){const f=input.files[0];if(!f)return;$('fileName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';
- if(f.size>50*1024*1024)toast('Warning: this video is over the 50 MB limit.')}
+ if(f.size>50*1024*1024)toast('Warning: this file is over the 50 MB limit.')}
 const dz=$('dropZone');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='#6ee7b7'});
 dz.addEventListener('dragleave',()=>dz.style.borderColor='');
@@ -246,48 +249,49 @@ async function upload(){
  const file=$('videoFile').files[0],pageId=$('addPage').value,when=$('customDate').value;
  const msg=$('addMsg');
  if(!pageId){msg.innerHTML='<div class="warning">Connect and enable a Facebook Page first.</div>';return}
- if(!file){msg.innerHTML='<div class="warning">Choose a video file first.</div>';return}
- if(file.size>50*1024*1024){msg.innerHTML='<div class="warning">This video is over 50 MB. Please use a smaller file.</div>';return}
+ if(!file){msg.innerHTML='<div class="warning">Choose a video or image file first.</div>';return}
+ if(file.size>50*1024*1024){msg.innerHTML='<div class="warning">This file is over 50 MB. Please use a smaller file.</div>';return}
  if(!when){msg.innerHTML='<div class="warning">Pick a publishing time first.</div>';return}
  $('addBtn').disabled=true;$('addBtn').textContent='Uploading…';
  const f=new FormData();f.append('file',file);f.append('page_id',pageId);
- f.append('caption',$('caption').value);
+ f.append('caption',$('caption').value);f.append('first_comment',$('firstComment').value.trim());
  // datetime-local is entered as PKT wall time; convert to UTC instant
  f.append('scheduled_at',new Date(when+':00+05:00').toISOString());
  f.append('test_mode',$('testMode').checked);
  const{status,data}=await api('/api/upload',{method:'POST',body:f});
  $('addBtn').disabled=false;$('addBtn').innerHTML='Add to queue →';
  if(status===200&&data&&data.ok){msg.innerHTML='<div class="success-note">Added to the queue. It will publish at '+fmtPKT(new Date(when+':00+05:00').toISOString())+' PKT.</div>';
-  $('videoFile').value='';$('fileName').textContent='Drag & drop your video here';$('caption').value='';loadAll()}
+  $('videoFile').value='';$('fileName').textContent='Drag & drop your video or image here';$('caption').value='';$('firstComment').value='';loadAll()}
  else msg.innerHTML='<div class="warning">Upload failed: '+esc(data&&data.error||'unknown error')+'</div>';
 }
 function renderQueue(){
  const q=($('queueSearch').value||'').toLowerCase(),s=$('queueStatusFilter').value;
  const rows=QUEUE.filter(i=>(!s||i.status===s)&&(!q||((i.caption||'')+' '+(i.fb_pages?.name||'')).toLowerCase().includes(q)));
  $('queueBody').innerHTML=rows.map(i=>{const[c,l]=statusMeta(i.status);
-  return '<tr><td><div class="video-cell"><div class="mini-thumb">▶</div><div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b>'+(i.test_mode?'<div class="muted">Draft test</div>':'')+(i.error?'<div class="muted" style="color:#ff9aa9">'+esc(i.error)+'</div>':'')+'</div></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status '+c+'">'+l+'</span></td><td>'+(i.status==='pending'||i.status==='failed'?'<button class="btn danger small" onclick="deleteItem(\''+i.id+'\')">Delete</button>':'<span class="muted">—</span>')+'</td></tr>'}).join('');
+  return '<tr><td><div class="video-cell"><div class="mini-thumb">'+(i.media_type==='image'?'🖼':'▶')+'</div><div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b>'+(i.test_mode?'<div class="muted">Draft test</div>':'')+(i.error?'<div class="muted" style="color:#ff9aa9">'+esc(i.error)+'</div>':'')+'</div></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status '+c+'">'+l+'</span></td><td>'+(i.status==='pending'||i.status==='failed'?'<button class="btn danger small" onclick="deleteItem(\''+i.id+'\')">Delete</button>':'<span class="muted">—</span>')+'</td></tr>'}).join('');
  $('noResults').classList.toggle('hidden',rows.length!==0);
 }
 async function deleteItem(id){if(!confirm('Delete this queued video?'))return;
  const{status}=await api('/api/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
  toast(status===200?'Video removed from queue.':'Could not delete. Try again.');loadAll()}
 function renderHistory(){
- const rows=QUEUE.filter(i=>i.status==='published');
- $('historyBody').innerHTML=rows.map(i=>'<tr><td><div class="video-cell"><div class="mini-thumb">▶</div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status published">Published</span></td></tr>').join('');
+ const rows=QUEUE.filter(i=>isDone(i.status));
+ $('historyBody').innerHTML=rows.map(i=>'<tr><td><div class="video-cell"><div class="mini-thumb">'+(i.media_type==='image'?'🖼':'▶')+'</div><b>'+esc((i.caption||'Untitled video').split('\n')[0].slice(0,60))+'</b></div></td><td>'+esc(i.fb_pages?.name||'—')+'</td><td>'+fmtPKT(i.scheduled_at)+'</td><td><span class="status published">Published</span></td></tr>').join('');
  $('noHistory').classList.toggle('hidden',rows.length!==0);
 }
 /* ---------- Bulk Add: paste block + drop files, auto-match ---------- */
 let bulkFileList=[];
 const bulkBase=n=>String(n||'').split(/[\\/]/).pop().trim();
-const bulkKey=n=>bulkBase(n).toLowerCase().replace(/\.[^.]+$/,'').replace(/[^a-z0-9]/g,'');
+const bulkKey=n=>bulkBase(n).toLowerCase().replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)\s*$/,'').replace(/\s*-\s*copy(\s*\(\d+\))?\s*$/,'').replace(/[^a-z0-9]/g,'');
 function parseBulk(text){
  const chunks=String(text||'').split(/^\s*-{3,}\s*$/m).map(c=>c.trim()).filter(Boolean);
  return chunks.map(chunk=>{
-  const lines=chunk.split(/\r?\n/);let file='',timeRaw='';const capLines=[];
+  const lines=chunk.split(/\r?\n/);let file='',timeRaw='',comment='';const capLines=[];
   for(const line of lines){
-   const fm=line.match(/^\s*FILE\s*:\s*(.+?)\s*$/i), tm=line.match(/^\s*TIME\s*:\s*(.+?)\s*$/i);
+   const fm=line.match(/^\s*FILE\s*:\s*(.+?)\s*$/i), tm=line.match(/^\s*TIME\s*:\s*(.+?)\s*$/i), cm=line.match(/^\s*COMMENT\s*:\s*(.+?)\s*$/i);
    if(fm&&!file)file=bulkBase(fm[1]);
    else if(tm&&!timeRaw)timeRaw=tm[1].trim();
+   else if(cm&&!comment)comment=cm[1].trim();
    else capLines.push(line);
   }
   while(capLines.length&&!capLines[0].trim())capLines.shift();
@@ -305,7 +309,7 @@ function parseBulk(text){
    else if(Date.parse(iso)<=Date.now())errors.push('Publish time has already passed');
   }
   if(!caption)errors.push('Caption is empty');
-  return{file,timeRaw,iso,caption,errors};
+  return{file,timeRaw,iso,caption,comment,errors};
  });
 }
 function bulkRows(){
@@ -317,14 +321,16 @@ function bulkRows(){
  const rows=blocks.map(b=>{
   const errors=[...b.errors];let file=null;
   if(b.file){
-   file=bulkFileList.find(f=>!used.has(f)&&f.name.toLowerCase()===b.file.toLowerCase())
-     ||bulkFileList.find(f=>!used.has(f)&&bulkKey(f.name)===bulkKey(b.file));
-   if(file)used.add(file);else errors.push('Video file not selected yet');
+   const cands=bulkFileList.filter(f=>!used.has(f)&&bulkKey(f.name)===bulkKey(b.file));
+   cands.sort((x,y)=>((x.size>50*1024*1024)-(y.size>50*1024*1024))||(x.size-y.size));
+   file=cands[0]||null;
+   if(file)used.add(file);else errors.push('File not selected yet');
   }
   if(file&&file.size>50*1024*1024)errors.push('File is over 50 MB ('+(file.size/1048576).toFixed(1)+' MB)');
   return{block:b,file,errors,ready:errors.length===0&&!!file};
  });
  bulkFileList.filter(f=>!used.has(f)).forEach(f=>{
+  if(blocks.some(b=>b.file&&bulkKey(b.file)===bulkKey(f.name)))return; // extra copy of an already-matched video: ignore quietly
   rows.push({block:null,file:f,errors:[f._dup?'Duplicate file selected':'No matching block in the pasted data'],ready:false});
  });
  return rows;
@@ -376,6 +382,7 @@ async function bulkAddAll(){
   if(cell)cell.innerHTML='<span class="muted">Uploading… ('+(done+failed+1)+' of '+readyIdx.length+')</span>';
   const f=new FormData();f.append('file',r.file);f.append('page_id',pageId);
   f.append('caption',r.block.caption);f.append('scheduled_at',r.block.iso);
+  f.append('first_comment',r.block.comment||$('bulkFirstComment').value.trim());
   f.append('test_mode',$('bulkTestMode').checked);
   try{
    const{status,data}=await api('/api/upload',{method:'POST',body:f});
