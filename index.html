@@ -1,0 +1,55 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FB Auto Upload</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:16px auto;padding:0 12px;background:#f5f6f7}
+input,textarea,select,button{width:100%;padding:10px;margin:6px 0;font-size:16px;box-sizing:border-box}
+button{background:#1877f2;color:#fff;border:0;border-radius:8px;cursor:pointer}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0}
+small{color:#666}</style></head><body>
+<h2>📤 FB Auto Upload</h2>
+<div id="banner"></div>
+<div class="card"><b>Password</b><input id="pw" type="password" placeholder="Admin password">
+<button onclick="save()">Save / Load</button></div>
+<div class="card"><b>1) Facebook Pages</b><div id="pages">—</div>
+<button onclick="connect()">➕ Facebook login karke Pages connect karo</button></div>
+<div class="card"><b>2) Video queue me dalo</b>
+<select id="page"></select>
+<input id="file" type="file" accept="video/mp4">
+<textarea id="caption" rows="4" placeholder="Caption yahan paste karo"></textarea>
+<label>Publish time (Pakistan time)</label><input id="when" type="datetime-local">
+<div><button onclick="quick(6,0)">Agla 06:00</button><button onclick="quick(13,0)">Agla 13:00</button>
+<button onclick="quick(21,30)">Agla 21:30</button></div>
+<label><input id="test" type="checkbox" style="width:auto"> Test mode (Facebook DRAFT, public nahi hoga)</label>
+<button onclick="upload()">⬆️ Queue me dal do</button><div id="msg"></div></div>
+<div class="card"><b>3) Queue</b><div id="queue">—</div><button onclick="load()">Refresh</button></div>
+<script>
+const API='https://qfxsnnjgrjbvowmvloko.supabase.co/functions/v1/app';
+const pw=document.getElementById('pw'),page=document.getElementById('page'),
+file=document.getElementById('file'),caption=document.getElementById('caption'),
+when=document.getElementById('when'),test=document.getElementById('test'),msg=document.getElementById('msg');
+pw.value=sessionStorage.getItem('pw')||'';
+const H=()=>({'x-admin-password':pw.value});
+const qs=new URLSearchParams(location.search);
+if(qs.get('connected'))document.getElementById('banner').innerHTML='<div class="card">✅ Pages connect ho gaye: '+qs.get('connected')+'</div>';
+function save(){sessionStorage.setItem('pw',pw.value);load()}
+function connect(){sessionStorage.setItem('pw',pw.value);location.href=API+'/fb-start?pw='+encodeURIComponent(pw.value)}
+function quick(h,m){const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);
+ when.value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+async function load(){
+ const pages=await fetch(API+'/api/pages',{headers:H()}).then(r=>r.json()).catch(()=>[]);
+ const list=Array.isArray(pages)?pages:[];
+ page.innerHTML=list.filter(p=>p.enabled).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+ document.getElementById('pages').innerHTML=list.map(p=>p.name+' '+(p.enabled?'✅ ON':'⏸ OFF')).join('<br>')||'Abhi koi page connect nahi';
+ const q=await fetch(API+'/api/queue',{headers:H()}).then(r=>r.json()).catch(()=>[]);
+ const items=Array.isArray(q)?q:[];
+ document.getElementById('queue').innerHTML=items.map(i=>'<div>'+new Date(i.scheduled_at).toLocaleString()+' — <b>'+i.status+'</b>'+(i.test_mode?' (draft)':'')+
+  '<br><small>'+(i.fb_pages?.name||'')+' · '+(i.caption||'').slice(0,60)+(i.error?' · ⚠️ '+i.error:'')+'</small></div>').join('<hr>')||'Queue khaali hai';
+}
+async function upload(){msg.textContent='Upload ho raha hai…';
+ const f=new FormData();f.append('file',file.files[0]);f.append('page_id',page.value);
+ f.append('caption',caption.value);f.append('scheduled_at',new Date(when.value).toISOString());
+ f.append('test_mode',test.checked);
+ const r=await fetch(API+'/api/upload',{method:'POST',headers:H(),body:f}).then(r=>r.json()).catch(e=>({error:String(e)}));
+ msg.textContent=r.ok?'✅ Queue me lag gayi':'⚠️ '+(r.error||'error');load()}
+if(pw.value)load();
+</script></body></html>
